@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSPECTRA - Vehicle Inspection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#000;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:#1e1e1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    position:fixed;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#ccc;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+/* PAGE */
+.container{
+    min-height:100vh;
+    padding-top:130px;
+    display:flex;
+    justify-content:center;
+    background:linear-gradient(to right, #1717dc, #03af3c);
+}
+
+.form-box{
+    width:500px;
+    background:rgba(0,0,0,0.8);
+    padding:40px;
+    border-radius:18px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    letter-spacing:2px;
+}
+
+label{
+    display:block;
+    margin:20px 0 8px;
+    color:#ccc;
+}
+
+select, input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    font-size:15px;
+}
+
+button{
+    margin-top:35px;
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#075353;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">INSPECTRA</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="inspection.html">Inspection</a></li>
+        <li><a href="reports.html">Reports</a></li>
+    </ul>
+</nav>
+</nav>
+
+<!-- INSPECTION FORM -->
+<div class="container">
+    <div class="form-box">
+
+        <h2>VEHICLE INSPECTION</h2>
+
+        <label>Select Brand</label>
+        <select id="brandSelect">
+            <option value="">-- Select Brand --</option>
+        </select>
+
+        <label>Select Model</label>
+        <select id="modelSelect">
+            <option value="">-- Select Model --</option>
+        </select>
+
+        <label>Inspection Date</label>
+        <input type="date" id="inspectionDate">
+
+        <button onclick="proceedToRating()">Proceed to Star Rating</button>
+
+    </div>
+</div>
+
+<script>
+/* ================= CAR DATA ================= */
+const carData = {
+    "Maruti Suzuki": ["Alto K10","Swift","Baleno","Wagon R","Dzire","Brezzza","Ertiga"],
+    "Hyundai": ["i10","i20","Aura","Verna","Creta","Venue","Alcazar"],
+    "Tata": ["Tiago","Tigor","Altroz","Nexon","Punch","Harrier","Safari"],
+    "Mahindra": ["Bolero","XUV300","XUV700","Scorpio N","Thar"],
+    "Kia": ["Sonet","Seltos","Carens"],
+    "Honda": ["Amaze","City","Elevate"],
+    "Toyota": ["Glanza","Urban Cruiser Hyryder","Innova Crysta","Fortuner"],
+    "Skoda": ["Slavia","Kushaq"],
+    "Volkswagen": ["Virtus","Taigun"]
+};
+
+const brandSelect = document.getElementById("brandSelect");
+const modelSelect = document.getElementById("modelSelect");
+
+/* LOAD BRANDS */
+Object.keys(carData).forEach(brand=>{
+    const option = document.createElement("option");
+    option.value = brand;
+    option.textContent = brand;
+    brandSelect.appendChild(option);
+});
+
+/* LOAD MODELS */
+brandSelect.addEventListener("change", ()=>{
+    modelSelect.innerHTML = `<option value="">-- Select Model --</option>`;
+    carData[brandSelect.value]?.forEach(model=>{
+        const option = document.createElement("option");
+        option.value = model;
+        option.textContent = model;
+        modelSelect.appendChild(option);
+    });
+});
+
+/* SAVE & PROCEED */
+function proceedToRating(){
+
+    const brand = brandSelect.value;
+    const model = modelSelect.value;
+    const date  = document.getElementById("inspectionDate").value;
+
+    if(!brand || !model || !date){
+        alert("Please select Brand, Model and Date");
+        return;
+    }
+
+    const inspectionData = { brand, model, date };
+
+    // ✅ sessionStorage FIX (NO repetition bug)
+    sessionStorage.setItem("inspectionData", JSON.stringify(inspectionData));
+
+    // Clear previous ratings (important)
+    sessionStorage.removeItem("ratingData");
+
+    window.location.href = "starrating.html";
+}
+</script>
+
+</body>
+</html>

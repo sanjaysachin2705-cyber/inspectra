@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSPECTRA - Car PDI System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#000;
+    color:white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    width:100%;
+    background:#1e1e1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    position:fixed;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#ccc;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(to right, #1717dc, #03af3c);
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:70px;
+    letter-spacing:4px;
+}
+
+.hero p{
+    font-size:20px;
+    margin:8px 0;
+    color:#e0e0e0;
+}
+
+/* ===== MAIN BUTTON ===== */
+.login-btn{
+    margin-top:40px;
+    padding:14px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#075353;
+    color:white;
+    transform:scale(1.05);
+}
+
+/* ===== MODAL ===== */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal-content{
+    background:#111;
+    padding:30px;
+    width:350px;
+    border-radius:12px;
+}
+
+.modal-content h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.modal-content input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+
+.modal-content button{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+    background:#03af3c;
+    border:none;
+    border-radius:5px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.switch{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.switch span{
+    color:#03af3c;
+    cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    .hero h1{ font-size:40px; }
+    .hero p{ font-size:16px; }
+    .navbar{ padding:15px 20px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">INSPECTRA</div>
+    <ul class="nav-links">
+        <li><a href="homepg.html">Home</a></li>
+        <li><a href="inspection.html">Inspection</a></li>
+        <li><a href="checklist.html">Checklist</a></li>
+        <li><a href="generatereport.html">Generate Report</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="login.html" onclick="event.preventDefault(); openModal()">Login</a></li>
+    </ul>
+</nav>
+<!-- HERO -->
+<section class="hero">
+    <h1>INSPECTRA</h1>
+    <p>Smart Car Pre-Delivery Inspection Report System</p>
+    <p>Star-based vehicle inspection for quality assurance</p>
+
+    <!-- LOGIN BUTTON INSTEAD OF START INSPECTION -->
+    <button class="login-btn" onclick="openModal()">
+        Login to Start Inspection
+    </button>
+</section>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <h2 id="formTitle">Login</h2>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="submitAuth()">Login</button>
+
+        <div class="switch">
+            Don’t have an account?
+            <span onclick="switchForm()">Register</span>
+        </div>
+    </div>
+</div>
+
+<script>
+let isLogin = true;
+
+function openModal(){
+    document.getElementById("authModal").style.display = "flex";
+}
+
+window.onclick = function(e){
+    if(e.target.id === "authModal"){
+        e.target.style.display = "none";
+    }
+}
+
+function switchForm(){
+    const title = document.getElementById("formTitle");
+    const btn = document.querySelector(".modal-content button");
+    const switchText = document.querySelector(".switch");
+
+    if(isLogin){
+        title.innerText = "Register";
+        btn.innerText = "Register";
+        switchText.innerHTML = `Already have an account? <span onclick="switchForm()">Login</span>`;
+    } else {
+        title.innerText = "Login";
+        btn.innerText = "Login";
+        switchText.innerHTML = `Don’t have an account? <span onclick="switchForm()">Register</span>`;
+    }
+    isLogin = !isLogin;
+}
+
+function submitAuth(){
+    // TEMPORARY FRONTEND LOGIN
+    alert("Login successful! Redirecting to inspection...");
+    document.getElementById("authModal").style.display = "none";
+    window.location.href = "inspection.html";
+}
+</script>
+
+</body>
+</html>

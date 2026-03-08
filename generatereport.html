@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSPECTRA - Final Report</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#000;color:white;}
+
+.navbar{
+    width:100%;
+    background:#1e1e1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    position:fixed;
+    top:0;
+}
+.logo{font-size:28px;font-weight:700;letter-spacing:3px;}
+.nav-links{list-style:none;display:flex;gap:35px;}
+.nav-links a{text-decoration:none;color:#ccc;}
+.nav-links a:hover{color:white;}
+
+.report-hero{
+    min-height:100vh;
+    background:linear-gradient(to right,#1717dc,#03af3c);
+    padding-top:120px;
+    display:flex;
+    justify-content:center;
+}
+.report-box{
+    background:rgba(0,0,0,0.75);
+    width:1000px;
+    padding:40px;
+    border-radius:18px;
+}
+
+h2{text-align:center;margin-bottom:30px;}
+.section-title{
+    margin-top:30px;
+    margin-bottom:15px;
+    font-size:22px;
+    border-bottom:1px solid #555;
+    padding-bottom:6px;
+}
+
+.vehicle-info{display:flex;gap:20px;}
+.info-card{
+    flex:1;
+    background:#111;
+    padding:20px;
+    border-radius:14px;
+    text-align:center;
+}
+.info-card h4{color:#ccc;margin-bottom:6px;}
+
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th,td{padding:14px;border-bottom:1px solid #444;}
+th{color:#ddd;text-align:left;}
+
+.summary-box{
+    margin-top:35px;
+    background:#111;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+}
+#avgStars{font-size:50px;color:gold;}
+#summaryText{color:#ccc;}
+
+button{
+    padding:14px 35px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+.save-btn{background:#03af3c;color:white;}
+.print-btn{background:white;color:black;}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">INSPECTRA</div>
+    <ul class="nav-links">
+        <li><a href="homepg.html">Home</a></li>
+        <li><a href="inspection.html">Inspection</a></li>
+        <li><a href="checklist.html">Checklist</a></li>
+        <li><a href="generatereport.html">Generate Report</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<section class="report-hero">
+<div class="report-box">
+
+<h2>FINAL VEHICLE INSPECTION REPORT</h2>
+
+<div class="section-title">Vehicle Details</div>
+<div class="vehicle-info">
+    <div class="info-card"><h4>Brand</h4><div id="brand">-</div></div>
+    <div class="info-card"><h4>Model</h4><div id="model">-</div></div>
+    <div class="info-card"><h4>Date</h4><div id="date">-</div></div>
+</div>
+
+<div class="section-title">Inspection Ratings</div>
+<table>
+<thead>
+<tr><th>Inspection Item</th><th>Star Rating</th></tr>
+</thead>
+<tbody id="ratingsTable"></tbody>
+</table>
+
+<div class="section-title">Overall Summary</div>
+<div class="summary-box">
+    <div id="avgStars">0 ★</div>
+    <p id="summaryText">No data</p>
+</div>
+
+<div class="summary-box">
+    <button class="save-btn" onclick="saveReport()">💾 Save Report</button>
+    <button class="print-btn" onclick="window.print()">🖨 Print</button>
+</div>
+
+</div>
+</section>
+
+<script>
+/* ================= DETERMINE DATA SOURCE ================= */
+let report = null;
+
+// 1️⃣ If opened from Reports page
+const selectedId = localStorage.getItem("selectedReportId");
+if(selectedId){
+    const reports = JSON.parse(localStorage.getItem("reports")) || [];
+    report = reports.find(r => r.id == selectedId);
+    localStorage.removeItem("selectedReportId"); // IMPORTANT
+}
+
+// 2️⃣ Else load current inspection
+if(!report){
+    const inspection = JSON.parse(sessionStorage.getItem("inspectionData"));
+    const ratings = JSON.parse(localStorage.getItem("ratingData")) || [];
+    report = { ...inspection, ratings };
+}
+
+/* ================= DISPLAY DATA ================= */
+document.getElementById("brand").innerText = report.brand || "-";
+document.getElementById("model").innerText = report.model || "-";
+document.getElementById("date").innerText  = report.date || "-";
+
+const table = document.getElementById("ratingsTable");
+let total = 0;
+
+if(!report.ratings || report.ratings.length === 0){
+    table.innerHTML = `<tr><td colspan="2" style="text-align:center;color:red">No ratings</td></tr>`;
+}else{
+    report.ratings.forEach(r=>{
+        total += r.stars;
+        table.innerHTML += `
+            <tr>
+                <td>${r.item}</td>
+                <td>${"★".repeat(r.stars)}</td>
+            </tr>`;
+    });
+}
+
+const avg = report.ratings.length ? (total/report.ratings.length).toFixed(1) : 0;
+document.getElementById("avgStars").innerText = avg + " ★";
+
+let summary = "Poor condition. Repairs required.";
+if(avg >= 4.5) summary = "Excellent condition. Vehicle approved.";
+else if(avg >= 3.5) summary = "Good condition with minor issues.";
+else if(avg >= 2.5) summary = "Average condition.";
+
+document.getElementById("summaryText").innerText = summary;
+
+/* ================= SAVE REPORT ================= */
+function saveReport(){
+    const reports = JSON.parse(localStorage.getItem("reports")) || [];
+    report.id = Date.now();
+    report.average = avg;
+    report.summary = summary;
+    reports.push(report);
+    localStorage.setItem("reports", JSON.stringify(reports));
+    alert("Report saved successfully!");
+}
+</script>
+
+</body>
+</html>

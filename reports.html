@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSPECTRA - Saved Reports</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+body{
+    background:#000;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:#1e1e1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    position:fixed;
+    top:0;
+}
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:#ccc;
+}
+.nav-links a:hover{
+    color:white;
+}
+
+/* PAGE */
+.container{
+    padding-top:120px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* CARD */
+.report-card{
+    background:#111;
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:20px;
+    border-left:6px solid #03af3c;
+}
+.report-card h3{
+    margin-bottom:10px;
+}
+.report-meta{
+    color:#ccc;
+    font-size:14px;
+}
+.stars{
+    color:gold;
+    font-size:22px;
+    margin:10px 0;
+}
+
+/* BUTTON */
+.view-btn{
+    padding:10px 25px;
+    border:none;
+    border-radius:8px;
+    background:#03af3c;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+.empty{
+    text-align:center;
+    margin-top:100px;
+    color:#999;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">INSPECTRA</div>
+    <ul class="nav-links">
+        <li><a href="homepg.html">Home</a></li>
+        <li><a href="inspection.html">Inspection</a></li>
+        <li><a href="checklist.html">Checklist</a></li>
+        <li><a href="generatereport.html">Generate Report</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2>Saved Inspection Reports</h2>
+    <br>
+
+    <div id="reportsList"></div>
+</div>
+
+<script>
+const reports = JSON.parse(localStorage.getItem("reports")) || [];
+const container = document.getElementById("reportsList");
+
+if(reports.length === 0){
+    container.innerHTML = `
+        <div class="empty">
+            <h3>No reports saved yet</h3>
+            <p>Complete an inspection and save the report.</p>
+        </div>
+    `;
+}else{
+    reports.reverse().forEach(report=>{
+        const card = document.createElement("div");
+        card.className = "report-card";
+        card.innerHTML = `
+            <h3>${report.brand} ${report.model}</h3>
+            <div class="report-meta">
+                Inspection Date: ${report.date}
+            </div>
+            <div class="stars">
+                ${report.average} ★
+            </div>
+            <p>${report.summary}</p>
+
+            <button class="view-btn" onclick="viewReport(${report.id})">
+                View Full Report
+            </button>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function viewReport(id){
+    localStorage.setItem("selectedReportId", id);
+    window.location.href = "generatereport.html";
+}
+</script>
+
+</body>
+</html>

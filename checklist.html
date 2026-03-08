@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSPECTRA - Inspection Checklist</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+body{
+    background:#000;
+    color:white;
+}
+.navbar{
+    width:100%;
+    background:#1e1e1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    position:fixed;
+    top:0;
+}
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:#ccc;
+}
+.nav-links a:hover{
+    color:white;
+}
+.checklist-hero{
+    min-height:100vh;
+    background:linear-gradient(to right, #1717dc, #03af3c);
+    padding-top:120px;
+    display:flex;
+    justify-content:center;
+}
+.checklist-box{
+    background:rgba(0,0,0,0.65);
+    width:700px;
+    padding:40px;
+    border-radius:16px;
+}
+.checklist-section{
+    margin-bottom:30px;
+}
+.checklist-section h3{
+    margin-bottom:15px;
+}
+.check-item{
+    margin-bottom:10px;
+}
+.next-btn{
+    margin-top:30px;
+    width:100%;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+}
+.next-btn:hover{
+    background:#075353;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">INSPECTRA</div>
+    <ul class="nav-links">
+        <li><a href="homepg.html">Home</a></li>
+        <li><a href="inspection.html">Inspection</a></li>
+        <li><a href="checklist.html">Checklist</a></li>
+        <li><a href="generatereport.html">Generate Report</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<section class="checklist-hero">
+<div class="checklist-box">
+
+<h2 style="text-align:center;margin-bottom:30px;">
+VEHICLE INSPECTION CHECKLIST
+</h2>
+
+<!-- EXTERIOR -->
+<div class="checklist-section">
+<h3>Exterior Checks</h3>
+<div class="check-item">Body panels free from dents</div>
+<div class="check-item">Paint finish uniform</div>
+<div class="check-item">No scratches or rust</div>
+<div class="check-item">Headlights working</div>
+<div class="check-item">Tail lamps working</div>
+<div class="check-item">Indicators & hazard lights</div>
+<div class="check-item">Fog lamps condition</div>
+<div class="check-item">Tyres condition acceptable</div>
+<div class="check-item">Correct tyre air pressure</div>
+<div class="check-item">Spare wheel available</div>
+<div class="check-item">Wheel alignment visually correct</div>
+</div>
+
+<!-- INTERIOR -->
+<div class="checklist-section">
+<h3>Interior Checks</h3>
+<div class="check-item">Seats condition & upholstery</div>
+<div class="check-item">Dashboard condition</div>
+<div class="check-item">No warning lights on dashboard</div>
+<div class="check-item">Air conditioning working</div>
+<div class="check-item">Infotainment system working</div>
+<div class="check-item">Speakers & audio clarity</div>
+<div class="check-item">Power windows functioning</div>
+<div class="check-item">Central locking system</div>
+<div class="check-item">Interior lights working</div>
+<div class="check-item">Seat adjustment smooth</div>
+</div>
+
+<!-- ENGINE -->
+<div class="checklist-section">
+<h3>Engine & Mechanical</h3>
+<div class="check-item">Engine starts smoothly</div>
+<div class="check-item">No abnormal engine noise</div>
+<div class="check-item">No oil leakage</div>
+<div class="check-item">Coolant level normal</div>
+<div class="check-item">Brake performance</div>
+<div class="check-item">Steering alignment</div>
+<div class="check-item">Clutch operation smooth</div>
+<div class="check-item">Gear shifting smooth</div>
+<div class="check-item">Suspension noise check</div>
+</div>
+
+<!-- SAFETY -->
+<div class="checklist-section">
+<h3>Safety & Electrical</h3>
+<div class="check-item">Seat belts working</div>
+<div class="check-item">Airbags indicator normal</div>
+<div class="check-item">Horn working</div>
+<div class="check-item">Reverse parking sensors</div>
+<div class="check-item">Reverse camera working</div>
+<div class="check-item">Wipers & washers</div>
+<div class="check-item">Battery condition</div>
+<div class="check-item">All electrical switches working</div>
+</div>
+
+<button class="next-btn" onclick="goToStarRating()">
+Proceed to Star Rating
+</button>
+
+</div>
+</section>
+
+<script>
+function goToStarRating(){
+    window.location.href = "starrating.html";
+}
+</script>
+
+</body>
+</html>

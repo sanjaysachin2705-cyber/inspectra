@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSPECTRA - Star Rating</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+body{
+    background:#000;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:#1e1e1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    position:fixed;
+    top:0;
+    z-index:1000;
+}
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:3px;
+}
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:#ccc;
+}
+.nav-links a:hover{
+    color:white;
+}
+
+/* PAGE */
+.rating-hero{
+    min-height:100vh;
+    background:linear-gradient(to right, #1717dc, #03af3c);
+    padding-top:120px;
+    display:flex;
+    justify-content:center;
+}
+.rating-box{
+    background:rgba(0,0,0,0.7);
+    width:950px;
+    padding:40px;
+    border-radius:16px;
+}
+.section{
+    margin-bottom:35px;
+}
+.section h3{
+    margin-bottom:15px;
+    border-bottom:1px solid #555;
+    padding-bottom:6px;
+}
+.item{
+    margin-bottom:18px;
+}
+.stars span{
+    font-size:22px;
+    cursor:pointer;
+    color:#555;
+}
+.stars span.active{
+    color:gold;
+}
+.remark{
+    font-size:14px;
+    margin-top:5px;
+    color:#ccc;
+}
+
+/* GENERATE BUTTON */
+.generate-report{
+    text-align:center;
+    margin-top:40px;
+}
+.generate-report button{
+    padding:15px 45px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:#fff;
+    color:#000;
+    cursor:pointer;
+    transition:0.3s;
+}
+.generate-report button:hover{
+    background:#075353;
+    color:white;
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">INSPECTRA</div>
+    <ul class="nav-links">
+        <li><a href="homepg.html">Home</a></li>
+        <li><a href="inspection.html">Inspection</a></li>
+        <li><a href="checklist.html">Checklist</a></li>
+        <li><a href="generatereport.html">Generate Report</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<section class="rating-hero">
+<div class="rating-box">
+
+<h2 style="text-align:center;margin-bottom:30px;">
+    VEHICLE STAR RATING INSPECTION
+</h2>
+
+<!-- EXTERIOR -->
+<div class="section">
+<h3>Exterior Checks</h3>
+<div class="item"><span class="item-name">Body panels free from dents</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Paint finish uniform</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">No scratches or rust</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Headlights working properly</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Tail lamps and indicators functional</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Tyres condition and tread depth</span><div class="stars"></div><div class="remark"></div></div>
+</div>
+
+<!-- INTERIOR -->
+<div class="section">
+<h3>Interior Checks</h3>
+<div class="item"><span class="item-name">Seats and upholstery condition</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Dashboard free from damage</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Infotainment system functioning</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Air conditioning performance</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Power windows and locks</span><div class="stars"></div><div class="remark"></div></div>
+</div>
+
+<!-- ENGINE -->
+<div class="section">
+<h3>Engine & Mechanical</h3>
+<div class="item"><span class="item-name">Engine starts smoothly</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">No abnormal engine noise</span><div class="stars"></div><div class="remark"></div></div>
+<div class="item"><span class="item-name">Brake performance satisfactory</span><div class="stars"></div><div class="remark"></div></div>
+</div>
+
+<!-- GENERATE REPORT -->
+<div class="generate-report">
+    <button onclick="generateReport()">Generate Inspection Report</button>
+</div>
+
+</div>
+</section>
+
+<script>
+const remarksMap = {
+    1: "Critical issue found. Vehicle is not fit for delivery.",
+    2: "Poor condition observed. Immediate repair required.",
+    3: "Average condition. Acceptable but improvement recommended.",
+    4: "Good condition with minor observations noted.",
+    5: "Excellent condition. Fully approved for delivery."
+};
+
+/* STAR CREATION */
+document.querySelectorAll(".item").forEach(item => {
+    const starsDiv = item.querySelector(".stars");
+    const remarkDiv = item.querySelector(".remark");
+
+    for(let i=1;i<=5;i++){
+        const star = document.createElement("span");
+        star.innerHTML = "★";
+        star.onclick = () => {
+            starsDiv.querySelectorAll("span").forEach(s => s.classList.remove("active"));
+            for(let j=0;j<i;j++){
+                starsDiv.children[j].classList.add("active");
+            }
+            remarkDiv.textContent = remarksMap[i];
+        };
+        starsDiv.appendChild(star);
+    }
+});
+
+/* ✅ FIXED STORAGE LOGIC */
+function generateReport(){
+    let ratingData = [];
+
+    document.querySelectorAll(".item").forEach(item => {
+        const name = item.querySelector(".item-name").innerText;
+        const stars = item.querySelectorAll(".stars span.active").length;
+        const remark = item.querySelector(".remark").innerText;
+
+        if(stars > 0){
+            ratingData.push({
+                item: name,
+                stars: stars,
+                remark: remark
+            });
+        }
+    });
+
+    if(ratingData.length === 0){
+        alert("Please rate at least one checkpoint.");
+        return;
+    }
+
+    localStorage.setItem("ratingData", JSON.stringify(ratingData));
+    window.location.href = "generatereport.html";
+}
+</script>
+
+</body>
+</html>
